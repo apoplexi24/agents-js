@@ -3163,6 +3163,11 @@ interface DecisionsTrigger {
 }
 
 // @public
+function decodeAnswers(answers: Record<string, unknown>, input?: {
+    invalid?: string;
+}): [Record<string, DecisionResult>, Record<string, string>];
+
+// @public
 export function dedent(strings: TemplateStringsArray, ...values: unknown[]): string;
 
 // @public (undocumented)
@@ -3532,6 +3537,9 @@ function emptyAudioFrame(): AudioBuffer_2;
 //
 // @internal
 export const enableOtelLogging: () => void;
+
+// @public
+function encodeQuestion(decision: Decision): Record<string, unknown>;
 
 // @public (undocumented)
 const END_CALL_DESCRIPTION = "\nEnds the current call and disconnects immediately.\n\nCall when:\n- The user clearly indicates they are done (e.g., \"that's all, bye\").\n\nDo not call when:\n- The user asks to pause, hold, or transfer.\n- Intent is unclear.\n\nThis is the final action the agent can take.\nOnce called, no further interaction is possible with the user.\nDon't generate any other text or response when the tool is called.\n";
@@ -5346,6 +5354,7 @@ declare namespace llm {
         DecisionKind,
         DecisionModelCallbacks,
         DecisionResult,
+        systemone,
         DecisionModelFallbackAdapter,
         DecisionAvailabilityChangedEvent,
         DecisionModelFallbackAdapterOptions,
@@ -6190,6 +6199,9 @@ export class ParalellTextOutput extends TextOutput {
 
 // @public (undocumented)
 function parseAvatarModel(model: string): [provider: string, avatarId: string | undefined];
+
+// @public
+function parseResponse(text: string): SystemOneResponse;
 
 // @public
 export function parseSimulationDispatch(raw: string): SimulationDispatch;
@@ -8476,6 +8488,29 @@ class SynthesizeStream_2<TModel extends TTSModels> extends SynthesizeStream {
     protected run(): Promise<void>;
     // (undocumented)
     updateOptions(opts: Partial<Pick<InferenceTTSOptions<TModel>, 'model' | 'voice' | 'language' | 'modelOptions'>>): void;
+}
+
+declare namespace systemone {
+    export {
+        parseResponse,
+        encodeQuestion,
+        decodeAnswers,
+        SystemOneResponse
+    }
+}
+
+// @public
+interface SystemOneResponse {
+    // (undocumented)
+    answers: Record<string, unknown>;
+    // (undocumented)
+    id?: string;
+    // (undocumented)
+    inputTokens?: number;
+    // (undocumented)
+    model?: string;
+    // (undocumented)
+    outputTokens?: number;
 }
 
 // @public

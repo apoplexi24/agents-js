@@ -107,6 +107,7 @@ export {
   type DecisionModelCallbacks,
   type DecisionResult,
 } from './decisions.js';
+export * as systemone from './systemone.js';
 
 export {
   DecisionModelFallbackAdapter,
